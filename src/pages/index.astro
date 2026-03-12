@@ -1,0 +1,584 @@
+---
+import '../styles/global.css';
+
+const PHONE = '51999999999';
+const WA_URL = `https://wa.me/${PHONE}`;
+
+const SERVICES = [
+  { id:'s1', name:'Corte Clásico', desc:'Corte con tijera y máquina. Incluye lavado y secado profesional.', price:20, time:'30 min', img:'/images/fade.jpg', badge:'popular' },
+  { id:'s2', name:'Corte + Barba', desc:'Corte completo más perfilado y arreglo de barba con navaja.', price:35, time:'50 min', img:'/images/degradado.jpg', badge:'' },
+  { id:'s3', name:'Fade Premium', desc:'Degradado preciso a máquina. Resultado limpio y moderno.', price:30, time:'40 min', img:'/images/fade2.jpg', badge:'popular' },
+  { id:'s4', name:'Barba Completa', desc:'Arreglo, perfilado y tratamiento de barba con aceites naturales.', price:25, time:'35 min', img:'/images/barbas.jpg', badge:'' },
+  { id:'s5', name:'Afeitado Clásico', desc:'Afeitado con navaja, toalla caliente y crema hidratante premium.', price:25, time:'35 min', img:'/images/afeitados.jpg', badge:'' },
+  { id:'s6', name:'Rizado & Definido', desc:'Corte especializado para cabello rizado. Técnica curl-by-curl.', price:35, time:'50 min', img:'/images/risados.jpg', badge:'nuevo' },
+  { id:'s7', name:'Degradado Estilo', desc:'Degradado medio o bajo con detalle y acabado impecable.', price:28, time:'40 min', img:'/images/degradado2.avif', badge:'' },
+  { id:'s8', name:'Corte Premium', desc:'Corte + barba + tratamiento capilar + masaje relajante en silla.', price:55, time:'75 min', img:'/images/barbas2.jpg', badge:'premium' },
+  { id:'s9', name:'Corte Niños', desc:'Corte especial para los más pequeños, con paciencia y cuidado.', price:15, time:'25 min', img:'/images/fade.jpg', badge:'' },
+];
+
+const GALLERY = [
+  { img:'/images/fade.jpg', label:'Fade Clásico', sub:'El más pedido' },
+  { img:'/images/barbas.jpg', label:'Barba Perfecta', sub:'Perfilado premium' },
+  { img:'/images/risados.jpg', label:'Rizado Definido', sub:'Curl by curl' },
+  { img:'/images/degradado.jpg', label:'Degradado', sub:'Clásico moderno' },
+  { img:'/images/afeitados.jpg', label:'Afeitado', sub:'Navaja clásica' },
+];
+
+const REVIEWS = [
+  { stars:5, text:'El mejor corte que me han hecho. El ambiente es genial y el barbero muy profesional. Ya es mi sitio fijo.', name:'Juan P.', date:'Hace 1 semana', av:'JP' },
+  { stars:5, text:'Reservé por WhatsApp y me atendieron puntual. El resultado fue increíble. 100% recomendado.', name:'Carlos R.', date:'Hace 2 semanas', av:'CR' },
+  { stars:5, text:'Llevo 2 años viniendo y siempre salgo contento. El corte + barba es excelente relación calidad precio.', name:'Miguel L.', date:'Hace 3 semanas', av:'ML' },
+];
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="BarberKing – Barbería profesional. Los mejores cortes, fade y arreglo de barba. Reserva por WhatsApp."/>
+  <title>BarberKing – Barbería Profesional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon"><span style="font-family:'Playfair Display',serif;color:#c9a84c;font-size:1rem;font-weight:700">BK</span></div>
+    <div>
+      <div class="logo-main">BarberKing</div>
+      <div class="logo-sub">Barbería Profesional</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#resenas">Reseñas</a></li>
+    <li><a href="#reservar">Reservar</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#reservar" class="nav-cta">✂ Reservar cita</a>
+    <button class="hamburger" id="hamBtn" aria-label="Menú">☰</button>
+  </div>
+</nav>
+<div class="nav-drawer" id="navDrawer">
+  <a href="#servicios">Servicios</a>
+  <a href="#galeria">Galería</a>
+  <a href="#resenas">Reseñas</a>
+  <a href="#reservar">Reservar cita</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-collage">
+    <div><img src="/images/fade.jpg" alt="Fade"/></div>
+    <div><img src="/images/barbas.jpg" alt="Barba"/></div>
+    <div><img src="/images/local.jpg" alt="Local"/></div>
+    <div><img src="/images/degradado.jpg" alt="Degradado"/></div>
+    <div><img src="/images/risados.jpg" alt="Rizado"/></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag"><span class="htag-dot"></span>Barbería Profesional · Lima</div>
+      <h1 class="hero-title">El mejor corte,<br><em>siempre.</em></h1>
+      <p class="hero-desc">Más de 6 años dando el mejor estilo a nuestros clientes. Cortes modernos, barba perfecta y atención de primera.</p>
+      <div class="hero-btns">
+        <a href="#servicios" class="btn-gold">✂ Ver Servicios</a>
+        <a href="#reservar" class="btn-outline">📅 Reservar cita →</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hc-stats">
+        <div class="hcs"><div class="hcs-n">6+</div><div class="hcs-l">Años</div></div>
+        <div class="hcs"><div class="hcs-n">4.9★</div><div class="hcs-l">Google</div></div>
+        <div class="hcs"><div class="hcs-n">2K+</div><div class="hcs-l">Clientes</div></div>
+      </div>
+      <div class="hc-img"><img src="/images/local.jpg" alt="Local BarberKing"/></div>
+      <div class="hc-lbl">📍 San Isidro, Lima · Lun–Sáb 9am–8pm</div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <div class="strip-text">
+      <div class="strip-lbl">¿Por qué elegirnos?</div>
+      <div class="strip-title">Profesionalismo que<br>se nota en cada corte</div>
+      <div class="strip-desc">Barberos especializados, productos premium y atención personalizada para que siempre salgas como un rey.</div>
+    </div>
+    <div class="strip-badges">
+      <div class="sb"><div class="sb-n">6+</div><div class="sb-l">Años exp.</div></div>
+      <div class="sb"><div class="sb-n">4.9★</div><div class="sb-l">En Google</div></div>
+      <div class="sb"><div class="sb-n">2K+</div><div class="sb-l">Clientes</div></div>
+      <div class="sb"><div class="sb-n">💬</div><div class="sb-l">WhatsApp</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features reveal">
+  <div class="feat"><span class="feat-icon">✂</span><div class="feat-title">Barberos expertos</div><div class="feat-desc">Profesionales especializados con años de experiencia</div></div>
+  <div class="feat"><span class="feat-icon">⏱</span><div class="feat-title">Sin tiempos de espera</div><div class="feat-desc">Reserva tu hora y llega directo a tu silla</div></div>
+  <div class="feat"><span class="feat-icon">💆</span><div class="feat-title">Ambiente premium</div><div class="feat-desc">Espacio limpio, cómodo y con buen ambiente</div></div>
+  <div class="feat"><span class="feat-icon">💬</span><div class="feat-title">Reserva por WhatsApp</div><div class="feat-desc">Fácil, rápido y sin necesidad de llamar</div></div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-bg" id="servicios">
+  <div class="services-inner">
+    <div class="reveal">
+      <div class="sec-lbl">Nuestros Servicios</div>
+      <div class="sec-title">Los mejores <em>estilos</em> para ti</div>
+      <div class="sec-sub">Servicios profesionales con productos de primera calidad y barberos especializados.</div>
+    </div>
+    <div class="services-tabs reveal">
+      <button class="stab active" data-filter="all">Todos</button>
+      <button class="stab" data-filter="corte">Cortes</button>
+      <button class="stab" data-filter="barba">Barba</button>
+      <button class="stab" data-filter="premium">Premium</button>
+    </div>
+    <div class="services-grid" id="servicesGrid">
+      {SERVICES.map(s => (
+        <div class="service-card reveal" data-cat={
+          s.id === 's8' ? 'premium' :
+          ['s4','s5'].includes(s.id) ? 'barba' : 'corte'
+        }>
+          <div class="sc-img">
+            <img src={s.img} alt={s.name} loading="lazy"/>
+            {s.badge && (
+              <span class={`sc-badge badge-${s.badge}`}>
+                {s.badge === 'popular' ? '🔥 Popular' : s.badge === 'nuevo' ? '✨ Nuevo' : '👑 Premium'}
+              </span>
+            )}
+          </div>
+          <div class="sc-body">
+            <div class="sc-name">{s.name}</div>
+            <div class="sc-desc">{s.desc}</div>
+            <div class="sc-foot">
+              <div>
+                <div class="sc-price">S/.{s.price}</div>
+                <div class="sc-time">⏱ {s.time}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px">
+                <div class="dish-qty" id={`qty-${s.id}`}>
+                  <button class="dq-btn" data-action="minus" data-id={s.id}>−</button>
+                  <span class="dq-n" id={`dqn-${s.id}`}>1</span>
+                  <button class="dq-btn" data-action="plus" data-id={s.id}>+</button>
+                </div>
+                <button class="sc-add-btn" id={`addbtn-${s.id}`}
+                  data-id={s.id} data-name={s.name} data-price={s.price} data-img={s.img}>
+                  Reservar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gal-bg" id="galeria">
+  <div class="gal-inner">
+    <div class="reveal">
+      <div class="sec-lbl">Galería</div>
+      <div class="sec-title">Nuestros <em>trabajos</em></div>
+      <div class="sec-sub">Cada corte es una obra de arte. Algunos de nuestros mejores trabajos.</div>
+    </div>
+    <div class="gal-grid reveal">
+      {GALLERY.map(g => (
+        <div class="gi">
+          <img src={g.img} alt={g.label} loading="lazy"/>
+          <div class="gi-ov">
+            <div>
+              <div class="gi-lbl">{g.label}</div>
+              <div class="gi-sub">{g.sub}</div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="rev-bg" id="resenas">
+  <div class="rev-inner">
+    <div class="reveal">
+      <div class="sec-lbl">Reseñas</div>
+      <div class="sec-title">Lo que dicen <em>nuestros clientes</em></div>
+      <div class="sec-sub">Más de 2,000 clientes satisfechos avalan nuestro trabajo. Mira lo que dicen en Google.</div>
+    </div>
+    <div class="rev-grid">
+      {REVIEWS.map(r => (
+        <div class="rc reveal">
+          <div class="rc-top">
+            <div class="rc-stars">{'★'.repeat(r.stars)}</div>
+            <div class="rc-badge">Google ✓</div>
+          </div>
+          <p class="rc-text">{r.text}</p>
+          <div class="rc-auth">
+            <div class="rc-av">{r.av}</div>
+            <div>
+              <div class="rc-name">{r.name}</div>
+              <div class="rc-date">{r.date}</div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="rating-box reveal">
+      <div class="rb-big">
+        <div class="rb-n">4.9</div>
+        <div class="rb-stars">★★★★★</div>
+        <div class="rb-lbl">Puntuación en Google</div>
+      </div>
+      <div class="rb-bars">
+        {[['★★★★★',92],['★★★★☆',6],['★★★☆☆',2],['★★☆☆☆',0],['★☆☆☆☆',0]].map(([s,p]) => (
+          <div class="rb-row">
+            <span class="rb-s">{s}</span>
+            <div class="rb-bar"><div class="rb-fill" style={`width:${p}%`}></div></div>
+            <span class="rb-pct">{p}%</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="res-sec" id="reservar">
+  <div class="res-inner">
+    <div>
+      <div class="res-card reveal">
+        <div class="res-img"><img src="/images/local.jpg" alt="Local" loading="lazy"/></div>
+        <div class="res-body">
+          <div class="res-lbl">Encuéntranos</div>
+          <div class="res-title">Visítanos en nuestro <em style="font-style:italic;color:#e8c96d">local</em></div>
+          <div class="res-desc">Estamos listos para darte el mejor corte de tu vida. Sin esperas, con cita previa.</div>
+          <div class="res-info">
+            <div class="res-row"><div class="res-icon">📍</div>Jr. Los Pinos 123, San Isidro, Lima</div>
+            <div class="res-row"><div class="res-icon">🕐</div>Lun–Sáb: 9:00am – 8:00pm</div>
+            <div class="res-row"><div class="res-icon">📱</div>+51 999 999 999</div>
+            <div class="res-row"><div class="res-icon">🅿</div>Estacionamiento disponible</div>
+            <div class="res-row"><div class="res-icon">⭐</div>4.9/5 en Google (200+ reseñas)</div>
+          </div>
+          <a href={WA_URL} target="_blank" class="wa-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Escribir por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="form-side">
+      <div class="sec-lbl">Reservas</div>
+      <div class="sec-title">Reserva tu <em>cita ahora</em></div>
+      <div class="form-row">
+        <div class="ff"><label>Nombre</label><input id="f-name" placeholder="Tu nombre" type="text"/></div>
+        <div class="ff"><label>Teléfono</label><input id="f-phone" placeholder="+51 999 999 999" type="tel"/></div>
+      </div>
+      <div class="form-row">
+        <div class="ff"><label>Fecha</label><input id="f-date" type="date"/></div>
+        <div class="ff"><label>Hora</label><input id="f-time" type="time" min="09:00" max="20:00"/></div>
+      </div>
+      <div class="ff">
+        <label>Servicio</label>
+        <select id="f-service">
+          <option value="">Selecciona un servicio...</option>
+          {SERVICES.map(s => <option value={`${s.name} — S/.${s.price}`}>{s.name} — S/.{s.price}</option>)}
+        </select>
+      </div>
+      <div class="ff">
+        <label>Mensaje (opcional)</label>
+        <textarea id="f-note" placeholder="¿Alguna indicación especial?"></textarea>
+      </div>
+      <button class="form-submit" id="formSubmit">Enviar por WhatsApp 📲</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div>
+        <div class="ft-logo">
+          <div class="ft-logo-icon">BK</div>
+          <div>
+            <div class="logo-main">BarberKing</div>
+            <div class="logo-sub">Barbería Profesional</div>
+          </div>
+        </div>
+        <div class="ft-desc">El mejor corte de Lima. Más de 6 años de experiencia, barberos expertos y atención de primera calidad. Tu satisfacción es nuestra prioridad.</div>
+      </div>
+      <div>
+        <div class="ft-ttl">Navegación</div>
+        <div class="ft-links">
+          <a href="#servicios">Servicios</a>
+          <a href="#galeria">Galería</a>
+          <a href="#resenas">Reseñas</a>
+          <a href="#reservar">Reservar</a>
+        </div>
+      </div>
+      <div>
+        <div class="ft-ttl">Horario</div>
+        <div class="ft-links">
+          <a href="#">Lun–Vie: 9:00am – 8:00pm</a>
+          <a href="#">Sábado: 9:00am – 6:00pm</a>
+          <a href="#">Domingo: Cerrado</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 BarberKing · Todos los derechos reservados</span>
+      <span>Hecho con ♥ para barberías de Lima</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART FAB -->
+<button class="cart-fab" id="cartFab">
+  🛒 Ver pedido
+  <span class="cart-badge" id="cartBadge">0</span>
+</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- CART DRAWER -->
+<div class="cart-backdrop" id="cartBackdrop"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <div class="cart-header-left">
+      <div class="cart-icon-box">🛒</div>
+      <div>
+        <div class="cart-title">Tu Pedido</div>
+        <div class="cart-count-badge" id="cartCountBadge">0 servicios seleccionados</div>
+      </div>
+    </div>
+    <button class="cart-close" id="cartClose">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <div class="cart-empty-icon">✂</div>
+      <div class="cart-empty-text">No has seleccionado servicios</div>
+      <div class="cart-empty-sub">Elige un servicio para empezar</div>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-name-row">
+      <input class="cart-input" id="cName" placeholder="Tu nombre *" type="text"/>
+      <input class="cart-input" id="cPhone" placeholder="Tu teléfono *" type="tel"/>
+    </div>
+    <div class="cart-note">
+      <label>Nota (opcional)</label>
+      <textarea class="cart-note" id="cNote" placeholder="Fecha, hora preferida u observaciones..."></textarea>
+    </div>
+    <div class="cart-subtotal"><span>Subtotal:</span><span id="cSubtotal">S/.0</span></div>
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total estimado</span>
+      <span class="cart-total-price" id="cTotal">S/.0</span>
+    </div>
+    <button class="cart-wa-btn" id="cartWaBtn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Enviar pedido por WhatsApp
+    </button>
+  </div>
+</div>
+
+<script is:inline>
+const PHONE = '51999999999';
+let cart = {};
+
+// NAV scroll
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Hamburger
+document.getElementById('hamBtn').addEventListener('click', () => {
+  document.getElementById('navDrawer').classList.toggle('open');
+});
+document.querySelectorAll('.nav-drawer a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navDrawer').classList.remove('open'));
+});
+
+// Reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Service tabs
+document.querySelectorAll('.stab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.stab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.service-card').forEach(card => {
+      card.style.display = (f === 'all' || card.dataset.cat === f) ? '' : 'none';
+    });
+  });
+});
+
+// Toast
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// Cart state
+function getTotal() {
+  return Object.values(cart).reduce((sum, i) => sum + i.price * i.qty, 0);
+}
+function getCount() {
+  return Object.values(cart).reduce((sum, i) => sum + i.qty, 0);
+}
+
+function updateCartUI() {
+  const count = getCount();
+  const total = getTotal();
+  document.getElementById('cartBadge').textContent = count;
+  document.getElementById('cartCountBadge').textContent = `${count} servicio${count !== 1 ? 's' : ''} seleccionado${count !== 1 ? 's' : ''}`;
+  document.getElementById('cSubtotal').textContent = `S/.${total}`;
+  document.getElementById('cTotal').textContent = `S/.${total}`;
+  const fab = document.getElementById('cartFab');
+  fab.classList.toggle('visible', count > 0);
+  const footer = document.getElementById('cartFooter');
+  footer.style.display = count > 0 ? '' : 'none';
+  const empty = document.getElementById('cartEmpty');
+  const itemsEl = document.getElementById('cartItems');
+  if(count === 0) {
+    itemsEl.innerHTML = '';
+    itemsEl.appendChild(empty);
+    empty.style.display = 'flex';
+    return;
+  }
+  empty.style.display = 'none';
+  itemsEl.innerHTML = '';
+  Object.values(cart).forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `
+      <div class="ci-img"><img src="${item.img}" alt="${item.name}"/></div>
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price">S/.${item.price} c/u</div>
+      </div>
+      <div class="ci-controls">
+        <button class="ci-qty-btn" data-cid="${item.id}" data-a="minus">−</button>
+        <span class="ci-qty">${item.qty}</span>
+        <button class="ci-qty-btn" data-cid="${item.id}" data-a="plus">+</button>
+      </div>
+      <div class="ci-total">S/.${item.price * item.qty}</div>
+      <span class="ci-remove" data-cid="${item.id}">✕</span>
+    `;
+    itemsEl.appendChild(div);
+  });
+  // re-bind cart item buttons
+  itemsEl.querySelectorAll('.ci-qty-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.cid;
+      if(btn.dataset.a === 'plus') { cart[id].qty++; }
+      else { cart[id].qty--; if(cart[id].qty <= 0) delete cart[id]; }
+      updateCartUI();
+      updateAddBtn(id);
+    });
+  });
+  itemsEl.querySelectorAll('.ci-remove').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.cid;
+      delete cart[id];
+      updateCartUI();
+      updateAddBtn(id);
+    });
+  });
+}
+
+function updateAddBtn(id) {
+  const item = cart[id];
+  const btn = document.getElementById(`addbtn-${id}`);
+  const qtyEl = document.getElementById(`qty-${id}`);
+  if(!btn || !qtyEl) return;
+  if(item && item.qty > 0) {
+    btn.style.display = 'none';
+    qtyEl.style.display = 'flex';
+    document.getElementById(`dqn-${id}`).textContent = item.qty;
+  } else {
+    btn.style.display = '';
+    qtyEl.style.display = 'none';
+  }
+}
+
+// Add buttons
+document.querySelectorAll('.sc-add-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const { id, name, price, img } = btn.dataset;
+    if(cart[id]) { cart[id].qty++; }
+    else { cart[id] = { id, name, price: parseInt(price), img, qty: 1 }; }
+    updateCartUI();
+    updateAddBtn(id);
+    showToast(`✅ ${name} agregado`);
+  });
+});
+
+// In-card qty buttons
+document.querySelectorAll('.dq-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.id;
+    if(btn.dataset.action === 'plus') { if(cart[id]) cart[id].qty++; }
+    else { if(cart[id]) { cart[id].qty--; if(cart[id].qty <= 0) delete cart[id]; } }
+    updateCartUI();
+    updateAddBtn(id);
+  });
+});
+
+// Cart open/close
+document.getElementById('cartFab').addEventListener('click', () => {
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('cartBackdrop').classList.add('open');
+});
+function closeCart() {
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('cartBackdrop').classList.remove('open');
+}
+document.getElementById('cartClose').addEventListener('click', closeCart);
+document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+// Cart WA send
+document.getElementById('cartWaBtn').addEventListener('click', () => {
+  const name = document.getElementById('cName').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const note = document.getElementById('cNote').value.trim();
+  if(!name) { showToast('⚠️ Ingresa tu nombre'); return; }
+  if(getCount() === 0) { showToast('⚠️ Agrega un servicio primero'); return; }
+  const lines = Object.values(cart).map(i => `• ${i.name} x${i.qty} — S/.${i.price * i.qty}`).join('\n');
+  const msg = `Hola BarberKing! 👋\n\n*Reserva de servicios:*\n${lines}\n\n*Total: S/.${getTotal()}*\n\nNombre: ${name}\n${phone ? 'Tel: ' + phone + '\n' : ''}${note ? 'Nota: ' + note : ''}`;
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
+});
+
+// Booking form
+document.getElementById('formSubmit').addEventListener('click', () => {
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const date = document.getElementById('f-date').value;
+  const time = document.getElementById('f-time').value;
+  const service = document.getElementById('f-service').value;
+  const note = document.getElementById('f-note').value.trim();
+  if(!name) { showToast('⚠️ Ingresa tu nombre'); return; }
+  if(!service) { showToast('⚠️ Selecciona un servicio'); return; }
+  const msg = `Hola BarberKing! 👋\n\n*Quiero reservar una cita:*\n• Servicio: ${service}\n• Nombre: ${name}\n${phone ? '• Tel: ' + phone + '\n' : ''}${date ? '• Fecha: ' + date + '\n' : ''}${time ? '• Hora: ' + time + '\n' : ''}${note ? '• Nota: ' + note : ''}`;
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
+});
+</script>
+
+</body>
+</html>
